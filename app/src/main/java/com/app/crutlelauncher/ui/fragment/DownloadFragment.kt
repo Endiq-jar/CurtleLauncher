@@ -45,6 +45,7 @@ class DownloadFragment : FragmentWithAnim(R.layout.fragment_download) {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.setup(this, binding.navRail, com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.NavTab.MODS)
         initViewPager()
 
         binding.classifyTab.observeIndexChange { _, toIndex, reselect, fromUser ->

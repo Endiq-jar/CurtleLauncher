@@ -1,875 +1,647 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/fragment_menu_main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app"
+    android:background="#0B0F12"
     tools:ignore="ContentDescription">
 
-    <!-- TOP APP BAR: launcher title/subtitle on the left, quick-action icons on the right -
-         spans the full width above both the left content panel and the right play panel. -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/home_top_bar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingTop="@dimen/space_m"
-        android:paddingBottom="@dimen/space_xs"
-        app:layout_constraintTop_toTopOf="parent"
+    <!-- Persistent Left Navigation Rail -->
+    <include
+        android:id="@+id/nav_rail"
+        layout="@layout/view_nav_rail"
+        android:layout_width="76dp"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
-            android:id="@+id/home_top_bar_title"
-            android:layout_width="0dp"
+    <!-- Main Content Area -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_stage"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/nav_rail"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Top Header Controls -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/home_top_bar"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/main_top_bar_title"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="@color/crutle_primary_text"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/home_top_bar_actions"/>
+            app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/home_top_bar_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/main_top_bar_subtitle"
-            android:textSize="12sp"
-            android:textColor="@color/crutle_text_secondary"
-            app:layout_constraintTop_toBottomOf="@id/home_top_bar_title"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/home_top_bar_actions"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            <TextView
+                android:id="@+id/home_top_bar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CURTLE LAUNCHER"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout
-            android:id="@+id/home_top_bar_actions"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            <TextView
+                android:id="@+id/home_top_bar_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Java Edition"
+                android:textColor="#22C55E"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="@id/home_top_bar_title"
+                app:layout_constraintStart_toEndOf="@id/home_top_bar_title"
+                app:layout_constraintTop_toTopOf="@id/home_top_bar_title" />
 
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_logo_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_filetype_image"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_logo"/>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_account_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_help"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_account"/>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_storage_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_folder"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_files"/>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_download_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_download"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_download"/>
-
-            <FrameLayout
-                android:layout_width="40dp"
-                android:layout_height="40dp">
+            <!-- Top Actions Row -->
+            <LinearLayout
+                android:id="@+id/home_top_bar_actions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                    android:id="@+id/top_bar_tasks_button"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:id="@+id/top_bar_ai_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@drawable/ic_tasks"
-                    android:padding="9dp"
-                    android:tint="@color/crutle_text_secondary"
-                    android:contentDescription="@string/main_nav_tasks"/>
+                    android:padding="6dp"
+                    android:src="@drawable/ic_ai_assistant"
+                    app:tint="#A0A0A0" />
 
-                <TextView
-                    android:id="@+id/top_bar_tasks_badge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top|end"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:minWidth="14dp"
-                    android:minHeight="14dp"
-                    android:background="@drawable/background_task_badge"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:textSize="9sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/crutle_text_on_accent"
-                    android:paddingHorizontal="3dp"
-                    android:visibility="gone"
-                    tools:text="2"/>
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_storage_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_folder"
+                    app:tint="#A0A0A0" />
 
-            </FrameLayout>
+                <FrameLayout
+                    android:layout_width="32dp"
+                    android:layout_height="32dp">
 
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_music_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_music_note"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/music_title"/>
+                    <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                        android:id="@+id/top_bar_tasks_button"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_tasks"
+                        app:tint="#A0A0A0" />
 
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_cursor_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_cursor"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_cursor"/>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_ai_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_ai_assistant"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_assistant"/>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/top_bar_settings_button"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_menu_settings"
-                android:padding="9dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="@string/main_nav_settings"/>
-
-        </LinearLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- Cubiq-style top tab strip: Play / Installations / Skins / Patch Notes.
-         Additive — this screen is the "Play" tab's content, the other three
-         route to the closest existing screen/dialog, or a toast when none
-         exists yet (Patch Notes). -->
-    <LinearLayout
-        android:id="@+id/home_tab_strip"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingTop="@dimen/space_xs"
-        android:paddingBottom="@dimen/space_s"
-        app:layout_constraintTop_toBottomOf="@id/home_top_bar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <LinearLayout
-            android:id="@+id/tab_play"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/space_l"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tab_play_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/minecraft"
-                android:text="@string/main_tab_play"
-                android:textColor="@color/accent_primary"
-                android:textSize="14sp"/>
-
-            <View
-                android:id="@+id/tab_play_indicator"
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginTop="4dp"
-                android:background="@color/accent_primary"
-                android:visibility="visible"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/tab_installations"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/space_l"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/minecraft"
-                android:text="@string/main_tab_installations"
-                android:textColor="@color/crutle_text_secondary"
-                android:textSize="14sp"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginTop="4dp"
-                android:background="@color/accent_primary"
-                android:visibility="invisible"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/tab_skins"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/space_l"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/minecraft"
-                android:text="@string/main_tab_skins"
-                android:textColor="@color/crutle_text_secondary"
-                android:textSize="14sp"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginTop="4dp"
-                android:background="@color/accent_primary"
-                android:visibility="invisible"/>
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/tab_patch_notes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/minecraft"
-                android:text="@string/main_tab_patch_notes"
-                android:textColor="@color/crutle_text_secondary"
-                android:textSize="14sp"/>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginTop="4dp"
-                android:background="@color/accent_primary"
-                android:visibility="invisible"/>
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- LEFT PANEL -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/left_panel"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@color/background_app"
-        app:layout_constraintBottom_toTopOf="@+id/bottom_nav_bar"
-        app:layout_constraintEnd_toStartOf="@+id/play_layout"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/home_tab_strip">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/launcher_content_row"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/launcher_footer"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <!-- Quick actions rail: small squares, scrollable, left-docked -->
-            <androidx.core.widget.NestedScrollView
-                android:id="@+id/quick_actions_rail"
-                android:layout_width="52dp"
-                android:layout_height="0dp"
-                android:scrollbars="none"
-                android:paddingTop="@dimen/space_xs"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="@dimen/space_xs">
-
-                    <!-- Browse Mods -->
-                    <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                        android:id="@+id/about_button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginBottom="@dimen/space_xs"
-                        android:background="@drawable/background_grid_card"
-                        app:ripple_for_relative="true">
-                        <com.app.crutlelauncher.ui.view.AnimatedIconView
-                            android:id="@+id/about_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_centerInParent="true"
-                            android:src="@drawable/ic_puzzle_piece"
-                            android:tint="@color/accent_primary"/>
-                        <TextView
-                            android:id="@+id/about_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/crutle_primary_text"/>
-                    </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                    <!-- Custom Controls -->
-                    <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                        android:id="@+id/custom_control_button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginBottom="@dimen/space_xs"
-                        android:background="@drawable/background_grid_card"
-                        app:ripple_for_relative="true">
-                        <com.app.crutlelauncher.ui.view.AnimatedIconView
-                            android:id="@+id/custom_control_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_centerInParent="true"
-                            android:src="@drawable/ic_gamepad"
-                            android:tint="@color/accent_primary"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:text="@string/custom_control_title"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/crutle_primary_text"/>
-                    </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                    <!-- Install JAR -->
-                    <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                        android:id="@+id/install_jar_button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginBottom="@dimen/space_xs"
-                        android:background="@drawable/background_grid_card"
-                        app:ripple_for_relative="true">
-                        <com.app.crutlelauncher.ui.view.AnimatedIconView
-                            android:id="@+id/install_jar_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_centerInParent="true"
-                            android:src="@drawable/ic_java"
-                            android:tint="@color/accent_primary"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:text="@string/main_install_jar_file"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/crutle_primary_text"/>
-                    </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                    <!-- Share Logs -->
-                    <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                        android:id="@+id/share_logs_button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginBottom="@dimen/space_xs"
-                        android:background="@drawable/background_grid_card"
-                        app:ripple_for_relative="true">
-                        <com.app.crutlelauncher.ui.view.AnimatedIconView
-                            android:id="@+id/share_logs_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_centerInParent="true"
-                            android:src="@drawable/ic_share"
-                            android:tint="@color/accent_primary"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:text="@string/main_share_logs"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/crutle_primary_text"/>
-                    </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                    <!-- Modpack Importer -->
-                    <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                        android:id="@+id/modpack_import_button"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_marginBottom="@dimen/space_xs"
-                        android:background="@drawable/background_grid_card"
-                        app:ripple_for_relative="true">
-                        <com.app.crutlelauncher.ui.view.AnimatedIconView
-                            android:id="@+id/modpack_import_icon"
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:layout_centerInParent="true"
-                            android:src="@drawable/ic_zip"
-                            android:tint="@color/accent_primary"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:visibility="gone"
-                            android:text="@string/main_modpack_import"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
-                            android:textColor="@color/crutle_primary_text"/>
-                    </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                </LinearLayout>
-
-            </androidx.core.widget.NestedScrollView>
-
-            <androidx.core.widget.NestedScrollView
-                android:id="@+id/launcher_menu"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:scrollbars="none"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@id/quick_actions_rail"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="@dimen/space_m"
-                    android:paddingBottom="@dimen/space_l">
-
-                    <!-- TODAY'S STATISTICS header -->
                     <TextView
-                        android:layout_width="match_parent"
+                        android:id="@+id/top_bar_tasks_badge"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/main_section_statistics"
-                        android:textSize="11sp"
+                        android:layout_gravity="top|end"
+                        android:background="@drawable/background_task_badge"
+                        android:gravity="center"
+                        android:paddingHorizontal="3dp"
+                        android:textColor="#0B0F12"
+                        android:textSize="8sp"
                         android:textStyle="bold"
-                        android:textColor="@color/crutle_text_secondary"
-                        android:letterSpacing="0.08"
-                        android:layout_marginBottom="@dimen/space_s"
-                        android:paddingHorizontal="4dp"/>
-
-                    <!-- Row 1: weekly playtime chart + community links -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="@dimen/space_s">
-
-                        <!-- Play Time (Last 7 Days) -->
-                        <LinearLayout
-                            android:id="@+id/stats_card"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="@dimen/space_s"
-                            android:orientation="vertical"
-                            android:padding="@dimen/space_m"
-                            android:background="@drawable/background_grid_card">
-
-                            <com.app.crutlelauncher.feature.crutle.WeeklyPlaytimeChartView
-                                android:id="@+id/stats_chart"
-                                android:layout_width="match_parent"
-                                android:layout_height="90dp"/>
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/space_xs"
-                                android:text="@string/main_stats_weekly_label"
-                                android:textSize="12sp"
-                                android:textColor="@color/crutle_text_secondary"/>
-
-                        </LinearLayout>
-
-                        <!-- Friends / LAN (Terracotta over EasyTier) -->
-                        <LinearLayout
-                            android:id="@+id/terracotta_button"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginEnd="@dimen/space_s"
-                            android:orientation="vertical"
-                            android:gravity="center_horizontal"
-                            android:padding="@dimen/space_m"
-                            android:background="@drawable/background_grid_card"
-                            android:foreground="?attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true">
-
-                            <com.app.crutlelauncher.ui.view.AnimatedIconView
-                                android:id="@+id/terracotta_icon"
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:layout_marginTop="@dimen/space_xs"
-                                android:src="@drawable/ic_globe"
-                                android:tint="@color/accent_primary"
-                                android:contentDescription="@string/main_terracotta"/>
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/space_s"
-                                android:text="@string/main_terracotta"
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/crutle_text_secondary"
-                                android:gravity="center"/>
-
-                        </LinearLayout>
-
-                        <!-- Community -->
-                        <LinearLayout
-                            android:id="@+id/community_card"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:padding="@dimen/space_m"
-                            android:background="@drawable/background_grid_card">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/main_section_community"
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:letterSpacing="0.08"
-                                android:textColor="@color/crutle_text_secondary"/>
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="0dp"
-                                android:layout_weight="1"
-                                android:layout_marginTop="@dimen/space_s"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
-
-                                <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                                    android:id="@+id/link_discord_button"
-                                    android:layout_width="0dp"
-                                    android:layout_height="36dp"
-                                    android:layout_weight="1"
-                                    android:background="?attr/selectableItemBackgroundBorderless"
-                                    android:src="@drawable/ic_git_branch"
-                                    android:padding="7dp"
-                                    android:tint="@color/accent_primary"
-                                    android:contentDescription="Discord"/>
-
-                                <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                                    android:id="@+id/link_website_button"
-                                    android:layout_width="0dp"
-                                    android:layout_height="36dp"
-                                    android:layout_weight="1"
-                                    android:background="?attr/selectableItemBackgroundBorderless"
-                                    android:src="@drawable/ic_globe"
-                                    android:padding="7dp"
-                                    android:tint="@color/crutle_success"
-                                    android:contentDescription="Website"/>
-
-                                <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                                    android:id="@+id/link_youtube_button"
-                                    android:layout_width="0dp"
-                                    android:layout_height="36dp"
-                                    android:layout_weight="1"
-                                    android:background="?attr/selectableItemBackgroundBorderless"
-                                    android:src="@drawable/ic_play_circle"
-                                    android:padding="7dp"
-                                    android:tint="@color/crutle_error"
-                                    android:contentDescription="YouTube"/>
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <!-- Row 2: last game log -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginBottom="@dimen/space_l">
-
-                        <!-- Last Game Log -->
-                        <LinearLayout
-                            android:id="@+id/last_log_card"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:padding="@dimen/space_m"
-                            android:background="@drawable/background_grid_card">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/main_last_log_label"
-                                android:textSize="12sp"
-                                android:textColor="@color/crutle_text_secondary"/>
-
-                            <TextView
-                                android:id="@+id/last_log_preview"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="@string/main_last_log_none"
-                                android:textSize="12sp"
-                                android:maxLines="3"
-                                android:ellipsize="end"
-                                android:textColor="@color/crutle_text_secondary"/>
-
-                        </LinearLayout>
-
-                    </LinearLayout>
-
-                    <!-- Feature plugins (populated at runtime by MainMenuFragment - see
-                         FeaturePluginManager; empty/GONE unless a feature-plugin app is installed) -->
-                    <LinearLayout
-                        android:id="@+id/feature_plugins_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
                         android:visibility="gone"
-                        tools:ignore="UselessParent"/>
+                        tools:text="1" />
+                </FrameLayout>
 
-                </LinearLayout>
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_music_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_music_note"
+                    app:tint="#A0A0A0" />
 
-            </androidx.core.widget.NestedScrollView>
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_cursor_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_cursor"
+                    app:tint="#A0A0A0" />
 
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_logo_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_filetype_image"
+                    app:tint="#A0A0A0" />
+
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_account_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_help"
+                    app:tint="#A0A0A0" />
+
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_download_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_download"
+                    app:tint="#A0A0A0" />
+
+                <com.app.crutlelauncher.ui.view.AnimatedIconButton
+                    android:id="@+id/top_bar_settings_button"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_menu_settings"
+                    app:tint="#A0A0A0" />
+
+            </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <!-- Footer -->
+        <!-- Hidden tabs for compatibility -->
         <LinearLayout
-            android:id="@+id/launcher_footer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:paddingHorizontal="@dimen/space_l"
-            android:paddingVertical="@dimen/space_s"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:id="@+id/home_tab_strip"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/home_top_bar">
 
-            <TextView
-                android:id="@+id/footer_app_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:textColor="@color/crutle_text_primary"
-                tools:text="CrutleLauncher"/>
-
-            <TextView
-                android:id="@+id/footer_version_text"
+            <LinearLayout
+                android:id="@+id/tab_play"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="@dimen/space_s"
-                android:textSize="12sp"
-                android:textColor="@color/crutle_text_secondary"
-                tools:text="v1.0.0.0"/>
+                android:layout_height="0dp" />
 
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/footer_github_button"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_git_branch"
-                android:padding="6dp"
-                android:tint="@color/crutle_text_secondary"
-                android:contentDescription="GitHub"/>
+            <LinearLayout
+                android:id="@+id/tab_installations"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
 
+            <LinearLayout
+                android:id="@+id/tab_skins"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
+
+            <LinearLayout
+                android:id="@+id/tab_patch_notes"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
         </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- RIGHT PANEL -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/play_layout"
-        android:layout_width="200dp"
-        android:layout_height="0dp"
-        android:background="@color/background_menu_element"
-        android:paddingHorizontal="@dimen/space_m"
-        android:paddingTop="@dimen/space_m"
-        android:paddingBottom="@dimen/space_m"
-        app:layout_constraintBottom_toTopOf="@+id/bottom_nav_bar"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/home_tab_strip">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/play_buttons_layout"
+        <!-- Hero Card (Landscape Center Stage) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/hero_card"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            app:cardBackgroundColor="#121D18"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toTopOf="@id/quick_actions_row"
+            app:layout_constraintTop_toBottomOf="@id/home_top_bar">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Hero Background Image -->
+                <ImageView
+                    android:id="@+id/hero_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_hero_latest" />
+
+                <!-- Soft Gradient Overlay -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_hero_gradient" />
+
+                <!-- Left Content: Game Title & Tagline -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    app:layout_constraintBottom_toTopOf="@id/play_button_container"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Minecraft"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Java Edition"
+                        android:textColor="#22C55E"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Play. Modify. Explore."
+                        android:textColor="#CCCCCC"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- PLAY Button Container -->
+                <LinearLayout
+                    android:id="@+id/play_button_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <!-- Big PLAY Button -->
+                    <LinearLayout
+                        android:id="@+id/play_button"
+                        android:layout_width="140dp"
+                        android:layout_height="42dp"
+                        android:background="@drawable/bg_expressive_button_primary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="6dp"
+                            android:src="@drawable/ic_play_circle"
+                            app:tint="#0B0F12" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Play"
+                            android:textColor="#0B0F12"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Manager Profile Dropdown Button -->
+                    <LinearLayout
+                        android:id="@+id/manager_profile_button"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_expressive_chip_inactive"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:src="@drawable/ic_chevron_down"
+                            app:tint="#22C55E" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Right Overlay Card: Current Version Selector Card -->
+                <LinearLayout
+                    android:id="@+id/version"
+                    android:layout_width="180dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_expressive_card_interactive"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <ImageView
+                        android:id="@+id/version_icon"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/block_grass" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/version_info"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Latest Release"
+                            android:textColor="#A0A0A0"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:id="@+id/version_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="1.21.3"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#22C55E" />
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Quick Action Cards Row (Bottom Stage) -->
+        <LinearLayout
+            android:id="@+id/quick_actions_row"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-            <!-- SELECTED VERSION header -->
-            <TextView
-                android:id="@+id/selected_version_header"
+            <!-- Card 1: Game Settings -->
+            <LinearLayout
+                android:id="@+id/game_settings_card"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="@string/main_section_selected_version"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:textColor="@color/crutle_text_secondary"
-                android:letterSpacing="0.08"
-                android:layout_marginBottom="@dimen/space_s"
-                app:layout_constraintBottom_toTopOf="@+id/version"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
+                android:layout_height="match_parent"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_expressive_card_interactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
 
-            <!-- Version selector -->
-            <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                android:id="@+id/version"
-                android:layout_width="0dp"
-                android:layout_height="60dp"
-                android:layout_marginBottom="@dimen/space_s"
-                android:background="@drawable/background_item"
-                android:paddingHorizontal="10dp"
-                app:layout_constraintBottom_toTopOf="@+id/play_button"
-                app:layout_constraintEnd_toStartOf="@+id/manager_profile_button"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/selected_version_header">
-                <com.app.crutlelauncher.ui.view.AnimatedIconView
-                    android:id="@+id/version_icon"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentStart="true"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_minecraft"/>
-                <com.app.crutlelauncher.ui.view.AnimatedIconView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_centerVertical="true"
-                    android:layout_alignParentEnd="true"
-                    android:src="@drawable/ic_chevron_down"
-                    android:tint="@color/crutle_text_secondary"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_setting_game"
+                    app:tint="#22C55E" />
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_toEndOf="@id/version_icon"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginEnd="20dp"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/version_name"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:ellipsize="end"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/crutle_primary_text"
-                        android:text="@string/version_no_versions"/>
-                    <TextView
-                        android:id="@+id/version_info"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:ellipsize="end"
-                        android:textSize="11sp"
-                        android:textColor="@color/crutle_text_secondary"
-                        android:visibility="gone"/>
-                </LinearLayout>
-            </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
+                    android:layout_marginStart="6dp"
+                    android:text="Game Settings"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-            <com.app.crutlelauncher.ui.view.AnimatedIconButton
-                android:id="@+id/manager_profile_button"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginStart="6dp"
-                android:layout_marginBottom="@dimen/space_s"
-                android:background="@drawable/background_item"
-                android:padding="12dp"
-                android:src="@drawable/ic_setting"
-                android:tint="@color/crutle_text_secondary"
-                app:layout_constraintBottom_toTopOf="@+id/play_button"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/version"/>
+            <!-- Card 2: Control Layout -->
+            <LinearLayout
+                android:id="@+id/custom_control_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_expressive_card_interactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
 
-            <com.app.crutlelauncher.ui.view.AnimButton
-                android:id="@+id/play_button"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:background="@drawable/bg_launch_button"
-                android:text="@string/main_launch"
-                android:textAllCaps="true"
-                android:textStyle="bold"
-                android:textSize="16sp"
-                android:textColor="@color/crutle_text_on_accent"
-                android:letterSpacing="0.1"
-                android:fontFamily="@font/minecraft"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"/>
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_gamepad"
+                    app:tint="#22C55E" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Control Layout"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Card 3: Manage Mods -->
+            <LinearLayout
+                android:id="@+id/terracotta_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_expressive_card_interactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_mc_pickaxe"
+                    app:tint="#22C55E" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Manage Mods"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Card 4: Profiles -->
+            <LinearLayout
+                android:id="@+id/about_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_expressive_card_interactive"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_mc_steve_head"
+                    app:tint="#22C55E" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Profiles"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Hidden compatibility views kept for Java/Kotlin listeners -->
+        <View
+            android:id="@+id/link_discord_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/link_website_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/link_youtube_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/bottom_nav_bar"
+            layout="@layout/view_bottom_nav"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <com.app.crutlelauncher.feature.crutle.WeeklyPlaytimeChartView
+            android:id="@+id/stats_chart"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/last_log_preview"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/last_log_card"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/feature_plugins_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/launcher_menu"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/play_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/quick_actions_rail"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/launcher_footer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/play_buttons_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/share_logs_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/install_jar_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/modpack_import_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/about_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/footer_app_name"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/footer_version_text"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/footer_github_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- Cubiq-style bottom nav: News / Play / Mods / Profile -->
-    <include
-        android:id="@+id/bottom_nav_bar"
-        layout="@layout/view_bottom_nav"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

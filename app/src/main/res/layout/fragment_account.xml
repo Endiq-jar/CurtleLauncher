@@ -3,218 +3,188 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/fragment_menu_main"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:background="@android:color/transparent"
-    android:gravity="top"
-    android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F12">
 
+    <!-- Persistent Navigation Rail -->
+    <include
+        android:id="@+id/nav_rail"
+        layout="@layout/view_nav_rail"
+        android:layout_width="84dp"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Main Content Stage -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/account_menu"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/operation_layout"
-        app:layout_constraintHorizontal_weight="6.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/account_type_layout"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_12sdp"
-            android:layout_marginStart="@dimen/_12sdp"
-            android:layout_marginEnd="@dimen/_8sdp"
-            android:background="@drawable/background_card"
-            android:padding="@dimen/_2sdp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <!-- Single visible entry point now - see add_account_button below, which
-                 opens a popup proxying to this tab layout's (hidden) children and to
-                 add_server, rather than showing every account option directly here. -->
-            <com.app.crutlelauncher.ui.view.AnimButton
-                android:id="@+id/add_account_button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/_32sdp"
-                android:background="@android:color/transparent"
-                android:drawableStart="@drawable/ic_add"
-                android:drawablePadding="@dimen/_8sdp"
-                android:gravity="center_vertical|start"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:text="@string/account_add"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <com.angcyo.tablayout.DslTabLayout
-                android:id="@+id/account_type_tab"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_32sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:visibility="gone"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/add_server"
-                app:tab_deselect_color="@color/miuix_on_surface_variant_summary"
-                app:tab_select_color="@color/miuix_primary"
-                tools:visibility="visible">
-
-                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                    android:id="@+id/add_microsoft_account"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="@dimen/_8sdp">
-
-                    <com.app.crutlelauncher.ui.view.AnimatedIconView
-                        android:id="@+id/add_microsoft_image"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/ic_add"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_toEndOf="@id/add_microsoft_image"
-                        android:paddingHorizontal="@dimen/_8sdp"
-                        android:text="@string/account_microsoft_account"/>
-
-                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                    android:id="@+id/add_local_account"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingHorizontal="@dimen/_8sdp">
-
-                    <com.app.crutlelauncher.ui.view.AnimatedIconView
-                        android:id="@+id/add_local_image"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:src="@drawable/ic_add"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_toEndOf="@id/add_local_image"
-                        android:paddingHorizontal="@dimen/_8sdp"
-                        android:text="@string/account_local_account"/>
-
-                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-            </com.angcyo.tablayout.DslTabLayout>
-
-            <com.app.crutlelauncher.ui.view.AnimatedIconView
-                android:id="@+id/add_server"
-                android:layout_width="@dimen/_24sdp"
-                android:layout_height="@dimen/_24sdp"
-                android:layout_marginTop="@dimen/_32sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:scaleType="centerCrop"
-                android:scaleX="0.92"
-                android:scaleY="0.92"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:src="@drawable/ic_more"
-                android:visibility="gone"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:ignore="ContentDescription"
-                tools:visibility="visible" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/accounts_recycler"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginVertical="@dimen/_12sdp"
-            android:layout_marginStart="@dimen/_12sdp"
-            android:layout_marginEnd="@dimen/_8sdp"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:paddingVertical="@dimen/_4sdp"
-            android:background="@drawable/background_card"
-            app:layout_constraintTop_toBottomOf="@id/account_type_layout"
-            app:layout_constraintBottom_toBottomOf="parent"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/operation_layout"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_weight="3"
-        app:layout_constraintStart_toEndOf="@id/account_menu"
+        app:layout_constraintStart_toEndOf="@id/nav_rail"
         app:layout_constraintTop_toTopOf="parent">
 
-        <View
-            android:id="@+id/shadowView"
-            android:layout_width="@dimen/_4sdp"
-            android:layout_height="match_parent"
-            android:background="@drawable/shadow_gradient_right"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
+        <!-- Top Header: Title "Profile" + Add Account Button -->
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/operation_main_layout"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/panel_translucent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:id="@+id/account_top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/shadowView">
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/title_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profile"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <com.app.crutlelauncher.ui.view.AnimButton
-                android:id="@+id/return_button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:text="@string/generic_return"
-                android:textAllCaps="true"
+                android:id="@+id/add_account_button"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_expressive_button_primary"
+                android:paddingHorizontal="16dp"
+                android:text="+ Add Account"
+                android:textColor="#0B0F12"
+                android:textSize="12sp"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:ignore="MissingConstraints" />
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <androidx.core.widget.NestedScrollView
-                android:id="@+id/view_account_detail_scroll"
+        <!-- Main Split Stage: Left Accounts & Options (60%), Right Account Detail (40%) -->
+        <LinearLayout
+            android:id="@+id/account_main_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/account_top_bar">
+
+            <!-- Left Account List Container -->
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:clipToPadding="false"
-                android:fillViewport="true"
-                android:scrollbars="vertical"
-                app:layout_constraintBottom_toTopOf="@id/return_button"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                android:layout_height="match_parent"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="0.55"
+                android:background="@drawable/bg_expressive_card"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accounts"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/accounts_recycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- Right Account Detail Container -->
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="0.45"
+                android:background="@drawable/bg_expressive_card"
+                android:padding="12dp">
 
                 <include
                     android:id="@+id/view_account_detail"
                     layout="@layout/view_account_detail"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/space_l" />
+                    android:layout_height="wrap_content" />
+            </ScrollView>
 
-            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Hidden compatibility elements kept for Kotlin Fragment bindings -->
+        <View
+            android:id="@+id/account_type_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <com.angcyo.tablayout.DslTabLayout
+            android:id="@+id/account_type_tab"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/add_microsoft_account"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
+
+            <View
+                android:id="@+id/add_local_account"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
+
+            <View
+                android:id="@+id/add_other_account"
+                android:layout_width="0dp"
+                android:layout_height="0dp" />
+        </com.angcyo.tablayout.DslTabLayout>
+
+        <View
+            android:id="@+id/add_server"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/operation_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/operate_main_layout"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/operate_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/select_path"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <com.app.crutlelauncher.ui.view.AnimButton
+            android:id="@+id/return_button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

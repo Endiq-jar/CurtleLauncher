@@ -461,7 +461,8 @@ val prepareGlfwIdleOverlay by tasks.registering(Exec::class) {
     inputs.files(sourceJar, patcher)
     outputs.dir(performanceAssets)
     commandLine(
-        System.getenv("PYTHON") ?: "python3", patcher.absolutePath, sourceJar.absolutePath,
+        System.getenv("PYTHON") ?: if (org.apache.tools.ant.taskdefs.condition.Os.isFamily(org.apache.tools.ant.taskdefs.condition.Os.FAMILY_WINDOWS)) "python" else "python3",
+        patcher.absolutePath, sourceJar.absolutePath,
         performanceAssets.get().dir("components/lwjgl-performance").asFile.absolutePath
     )
 }

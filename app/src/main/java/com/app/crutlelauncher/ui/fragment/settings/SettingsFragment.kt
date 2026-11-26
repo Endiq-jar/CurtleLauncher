@@ -68,6 +68,7 @@ class SettingsFragment : FragmentWithAnim(R.layout.fragment_settings) {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.setup(this, binding.navRail, com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.NavTab.SETTINGS)
         binding.backButton.setOnClickListener { ZHTools.onBackPressed(requireActivity()) }
 
         binding.launcherSettingsRow.setOnClickListener {

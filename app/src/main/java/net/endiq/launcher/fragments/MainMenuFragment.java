@@ -93,6 +93,7 @@ public class MainMenuFragment extends FragmentWithAnim {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        setupNavRail();
         binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));
         setupBottomNav();
         setupHomeTabs();
@@ -576,5 +577,10 @@ public class MainMenuFragment extends FragmentWithAnim {
             animator.setStartDelay(delayMs);
         }
         player.addAll(animators);
+    }
+
+    private void setupNavRail() {
+        if (binding == null) return;
+        com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.setup(this, binding.navRail, com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.NavTab.HOME);
     }
 }

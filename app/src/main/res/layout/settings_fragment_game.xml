@@ -1,305 +1,446 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#0B0F12"
     android:orientation="vertical"
-    android:background="@color/background_app"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp"
     tools:ignore="UseSwitchCompatOrMaterialXml">
 
+    <!-- Header & Subtabs Bar -->
     <LinearLayout
         android:id="@+id/sub_settings_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:paddingHorizontal="@dimen/space_l"
-        android:paddingVertical="@dimen/space_m">
+        android:orientation="horizontal">
 
         <com.app.crutlelauncher.ui.view.AnimatedIconButton
             android:id="@+id/sub_settings_back_button"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_chevron_down"
             android:rotation="90"
-            android:tint="@color/crutle_text_secondary"
-            android:contentDescription="@string/generic_return"/>
-
-        <com.app.crutlelauncher.ui.view.AnimatedIconView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:layout_marginStart="@dimen/space_s"
-            android:src="@drawable/ic_setting_game"
-            android:tint="@color/accent_primary"/>
+            android:src="@drawable/ic_chevron_down"
+            app:tint="#A0A0A0" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_s"
-            android:text="@string/setting_category_game"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="@color/crutle_text_primary"/>
+            android:layout_marginStart="8dp"
+            android:text="Game Settings"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Subtabs: General, Java, Video & Graphics, Game Directory, Advanced -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_expressive_chip_active"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="General"
+                android:textColor="#0B0F12"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Java"
+                android:textColor="#A0A0A0"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Video &amp; Graphics"
+                android:textColor="#A0A0A0"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Game Directory"
+                android:textColor="#A0A0A0"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Advanced"
+                android:textColor="#A0A0A0"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
-    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+    <!-- Split Stage: Settings Options (65%), Performance Profile (35%) -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
-        tools:ignore="UseSwitchCompatOrMaterialXml">
-    
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/_12sdp"
-            android:orientation="vertical"
-            android:paddingVertical="@dimen/_12sdp">
-    
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/version_category"
+        android:orientation="horizontal">
+
+        <!-- Left Settings Options Panel -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="0.62"
+            android:background="@drawable/bg_expressive_card"
+            android:padding="16dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/background_card"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                android:paddingVertical="@dimen/_12sdp">
-    
+                android:orientation="vertical">
+
+                <!-- Renderer Selector -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:text="@string/setting_category_version"
-                    android:textColor="@color/accent_primary" />
-    
+                    android:text="Renderer"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Best compatibility and performance for most devices"
+                    android:textColor="#A0A0A0"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_expressive_chip_inactive"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="LTW (Recommended)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp" />
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_chevron_down"
+                        app:tint="#22C55E" />
+                </LinearLayout>
+
+                <!-- Memory Allocation Slider -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Memory Allocation"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <SeekBar
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="8192"
+                        android:progress="4096"
+                        android:progressDrawable="@drawable/seekbar_progress"
+                        android:thumb="@drawable/seekbar_thumb" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="4096 MB"
+                        android:textColor="#22C55E"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Version Isolation Toggle -->
                 <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/version_isolation_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-    
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_expressive_chip_inactive"
+                    android:padding="12dp">
+
                     <TextView
                         android:id="@+id/version_isolation_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/version_isolation"
-                        android:text="@string/setting_version_isolation_title"
-                        android:textColor="@color/crutle_primary_text" />
-    
+                        android:text="Use Zink (OpenGL -> Vulkan)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
                     <TextView
                         android:id="@+id/version_isolation_summary"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_below="@+id/version_isolation_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/version_isolation"
-                        android:text="@string/setting_version_isolation_desc" />
-    
+                        android:layout_below="@id/version_isolation_title"
+                        android:layout_marginTop="2dp"
+                        android:text="Improves compatibility and FPS on Mali/Adreno devices"
+                        android:textColor="#A0A0A0"
+                        android:textSize="11sp" />
+
                     <com.app.crutlelauncher.ui.miuix.MiuixSwitch
                         android:id="@+id/version_isolation"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true" />
-                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-    
-                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                    android:id="@+id/versionCustomInfo_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-    
-                    <TextView
-                        android:id="@+id/versionCustomInfo_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/setting_version_custom_info_title"
-                        android:textColor="@color/crutle_primary_text" />
-    
-                    <TextView
-                        android:id="@+id/versionCustomInfo_summary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/versionCustomInfo_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/setting_version_custom_info_desc" />
-    
-                    <com.app.crutlelauncher.ui.view.AnimEditText
-                        android:id="@+id/versionCustomInfo_edittext"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/versionCustomInfo_summary"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:background="@drawable/background_edit_box"
-                        android:paddingHorizontal="@dimen/_8sdp" />
-                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-
-                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                    android:id="@+id/curseForgeApiKey_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-
-                    <TextView
-                        android:id="@+id/curseForgeApiKey_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/setting_curseforge_api_key_title"
-                        android:textColor="@color/crutle_primary_text" />
-
-                    <TextView
-                        android:id="@+id/curseForgeApiKey_summary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/curseForgeApiKey_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/setting_curseforge_api_key_desc" />
-
-                    <com.app.crutlelauncher.ui.view.AnimEditText
-                        android:id="@+id/curseForgeApiKey_edittext"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/curseForgeApiKey_summary"
-                        android:layout_marginTop="@dimen/_8sdp"
-                        android:background="@drawable/background_edit_box"
-                        android:inputType="textPassword"
-                        android:paddingHorizontal="@dimen/_8sdp" />
-                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-    
-            </androidx.appcompat.widget.LinearLayoutCompat>
-    
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/language_category"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_12sdp"
-                android:background="@drawable/background_card"
-                android:orientation="vertical"
-                android:paddingHorizontal="@dimen/_2sdp"
-                android:paddingVertical="@dimen/_12sdp">
-    
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_12sdp"
-                    android:text="@string/setting_category_language"
-                    android:textColor="@color/accent_primary" />
-    
-                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
-                    android:id="@+id/autoSetGameLanguage_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-    
-                    <TextView
-                        android:id="@+id/autoSetGameLanguage_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/autoSetGameLanguage"
-                        android:text="@string/setting_set_game_language_title"
-                        android:textColor="@color/crutle_primary_text" />
-    
-                    <TextView
-                        android:id="@+id/autoSetGameLanguage_summary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/autoSetGameLanguage_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/autoSetGameLanguage"
-                        android:text="@string/setting_set_game_language_desc" />
-    
-                    <com.app.crutlelauncher.ui.miuix.MiuixSwitch
-                        android:id="@+id/autoSetGameLanguage"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:checked="true" />
                 </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-    
+
+                <!-- Hidden compatibility elements for Kotlin Fragment bindings -->
+                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/versionCustomInfo_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/versionCustomInfo_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp" />
+                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
+
+                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/curseForgeApiKey_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/curseForgeApiKey_edittext"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp" />
+                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
+
+                <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/autoSetGameLanguage_layout"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone">
+
+                    <com.app.crutlelauncher.ui.miuix.MiuixSwitch
+                        android:id="@+id/autoSetGameLanguage"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp" />
+                </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
+
                 <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/gameLanguageOverridden_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-    
-                    <TextView
-                        android:id="@+id/gameLanguageOverridden_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/gameLanguageOverridden"
-                        android:text="@string/setting_set_game_language_overridden_title"
-                        android:textColor="@color/crutle_primary_text" />
-    
-                    <TextView
-                        android:id="@+id/gameLanguageOverridden_summary"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/gameLanguageOverridden_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_marginEnd="@dimen/_8sdp"
-                        android:layout_toStartOf="@+id/gameLanguageOverridden"
-                        android:text="@string/setting_set_game_language_overridden_desc" />
-    
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone">
+
                     <com.app.crutlelauncher.ui.miuix.MiuixSwitch
                         android:id="@+id/gameLanguageOverridden"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true" />
+                        android:layout_width="0dp"
+                        android:layout_height="0dp" />
                 </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-    
+
                 <com.app.crutlelauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/setGameLanguage_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?android:attr/selectableItemBackground"
-                    android:padding="@dimen/_12sdp">
-    
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone">
+
                     <TextView
                         android:id="@+id/setGameLanguage_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/setting_set_game_language_list"
-                        android:textColor="@color/crutle_primary_text" />
-    
+                        android:layout_width="0dp"
+                        android:layout_height="0dp" />
+
                     <TextView
                         android:id="@+id/setGameLanguage_value"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/setGameLanguage_title"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentEnd="true"
-                        android:text="@string/generic_default" />
+                        android:layout_height="0dp" />
                 </com.app.crutlelauncher.ui.layout.AnimRelativeLayout>
-    
-            </androidx.appcompat.widget.LinearLayoutCompat>
 
-        </androidx.appcompat.widget.LinearLayoutCompat>
-    
-    </ScrollView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Right Performance Profile Panel -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:layout_weight="0.38"
+            android:background="@drawable/bg_expressive_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Performance Profile"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Option 1: Balanced (Active) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_expressive_card_interactive"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Balanced"
+                        android:textColor="#22C55E"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:src="@drawable/ic_check"
+                        app:tint="#22C55E" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Good performance and quality"
+                    android:textColor="#A0A0A0"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Option 2: Performance -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Performance"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Higher FPS, lower visual quality"
+                    android:textColor="#808080"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Option 3: Quality -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quality"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Better visuals, higher resource usage"
+                    android:textColor="#808080"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Option 4: Custom -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_expressive_chip_inactive"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Custom"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Manual configuration"
+                    android:textColor="#808080"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
 
 </LinearLayout>

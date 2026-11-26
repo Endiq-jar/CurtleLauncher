@@ -122,6 +122,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.setup(this, binding.navRail, com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.NavTab.PROFILE)
         val context = requireActivity()
 
         mAccountAdapter.setAccountUpdateListener(object : AccountUpdateListener {

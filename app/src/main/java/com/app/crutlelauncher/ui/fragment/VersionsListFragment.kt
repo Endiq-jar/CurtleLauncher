@@ -123,6 +123,7 @@ class VersionsListFragment : FragmentWithAnim(R.layout.fragment_versions_list) {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.setup(this, binding.navRail, com.app.crutlelauncher.ui.subassembly.nav.NavRailHelper.NavTab.VERSIONS)
         binding.apply {
             installNew.setOnClickListener {
                 ZHTools.swapFragmentWithAnim(this@VersionsListFragment, VersionSelectorFragment::class.java, VersionSelectorFragment.TAG, null)
