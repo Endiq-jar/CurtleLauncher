@@ -48728,6 +48728,26 @@
             android:process=":game"
             android:enableOnBackInvokedCallback="false"
             android:screenOrientation="sensorLandscape" />
+        <!-- Horizon (github.com/ludovic111/horizon, Android port
+             github.com/Vasysik/horizon-android): dev.horizon.android.HorizonActivity here is
+             this launcher's own NativeActivity host (ported from Hyper_Launcher_v3's class of
+             the same name/package - see HorizonActivity.kt), loading libhorizon_android.so via
+             the android.app.lib_name meta-data below (standard NativeActivity/
+             android_native_app_glue mechanism - no explicit JNI surface-lifecycle wiring needed).
+             Runs the Rust engine directly, entirely bypassing net.endiq.launcher.MainActivity's
+             JVM/pojavexec path, in its own process so a crash in the engine can't take down the
+             launcher UI. See HorizonUtils.launchHorizon(). -->
+        <activity
+            android:name="dev.horizon.android.HorizonActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|uiMode|smallestScreenSize|screenLayout|keyboard|density"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:process=":horizon"
+            android:screenOrientation="sensorLandscape">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="horizon_android" />
+        </activity>
 
         <provider
             android:name="net.endiq.launcher.scoped.FolderProvider"

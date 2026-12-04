@@ -36,6 +36,7 @@ import com.app.crutlelauncher.utils.file.FileTools.Companion.copyFileInBackgroun
 import com.skydoves.powerspinner.OnSpinnerItemSelectedListener
 import com.skydoves.powerspinner.PowerSpinnerView
 import net.endiq.launcher.Tools
+import com.app.crutlelauncher.launch.horizon.HorizonUtils
 import net.endiq.launcher.multirt.MultiRTUtils
 import net.endiq.launcher.multirt.Runtime
 import org.greenrobot.eventbus.EventBus
@@ -344,10 +345,17 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
                 runtimes.forEach { v: Runtime ->
                     runtimeNames.add(String.format("%s - %s", v.name, v.versionString ?: getString(R.string.multirt_runtime_corrupt)))
                 }
+                // Horizon (see HorizonUtils): a distinct runtime entry, not a real JRE - picking
+                // it stores the HorizonUtils.HORIZON_RUNTIME sentinel instead of a
+                // Tools.LAUNCHERPROFILES_RTPREFIX-prefixed runtime name.
+                val horizonRuntimeIndex = runtimeNames.size
+                runtimeNames.add(getString(R.string.horizon_native_runtime))
                 runtimeNames.add(getString(R.string.install_auto_select))
                 var jvmIndex = runtimeNames.size - 1
                 val javaDir = config.getJavaDir()
-                if (javaDir.startsWith(Tools.LAUNCHERPROFILES_RTPREFIX)) {
+                if (javaDir.equals(HorizonUtils.HORIZON_RUNTIME, ignoreCase = true)) {
+                    jvmIndex = horizonRuntimeIndex
+                } else if (javaDir.startsWith(Tools.LAUNCHERPROFILES_RTPREFIX)) {
                     val selectedRuntime = javaDir.substring(Tools.LAUNCHERPROFILES_RTPREFIX.length)
                     val index = runtimes.indexOf(Runtime(selectedRuntime))
                     if (index != -1) jvmIndex = index
@@ -358,10 +366,13 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
                 runtimeSpinner.selectItemByIndex(jvmIndex)
                 runtimeSpinner.setOnSpinnerItemSelectedListener(
                     OnSpinnerItemSelectedListener { _: Int, _: String?, i1: Int, _: String? ->
-                        if (i1 == runtimeNames.size - 1) config.setJavaDir("")
-                        else {
-                            val runtime = runtimes[i1]
-                            config.setJavaDir(if (runtime.versionString == null) "" else Tools.LAUNCHERPROFILES_RTPREFIX + runtime.name)
+                        when (i1) {
+                            runtimeNames.size - 1 -> config.setJavaDir("")
+                            horizonRuntimeIndex -> config.setJavaDir(HorizonUtils.HORIZON_RUNTIME)
+                            else -> {
+                                val runtime = runtimes[i1]
+                                config.setJavaDir(if (runtime.versionString == null) "" else Tools.LAUNCHERPROFILES_RTPREFIX + runtime.name)
+                            }
                         }
                     })
             }

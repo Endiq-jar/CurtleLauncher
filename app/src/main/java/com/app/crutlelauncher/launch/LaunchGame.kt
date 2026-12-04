@@ -14,6 +14,7 @@ import com.app.crutlelauncher.feature.accounts.AccountsManager
 import com.app.crutlelauncher.feature.log.Logging
 import com.app.crutlelauncher.feature.mod.NanoVGNativesFix
 import com.app.crutlelauncher.feature.version.Version
+import com.app.crutlelauncher.launch.horizon.HorizonUtils
 import com.app.crutlelauncher.renderer.Renderers
 import com.app.crutlelauncher.setting.AllSettings
 import com.app.crutlelauncher.setting.AllStaticSettings
@@ -53,6 +54,13 @@ class LaunchGame {
          */
         @JvmStatic
         fun preLaunch(context: Context, version: Version) {
+            // Horizon (see HorizonUtils) runs its own Rust engine directly via its own Activity -
+            // none of the JVM/pojavexec preparation below applies to it, so branch off first.
+            if (HorizonUtils.isHorizonVersion(version)) {
+                HorizonUtils.launchHorizon(context, version)
+                return
+            }
+
             runCatching {
                 val loader = version.getVersionInfo()?.loaderInfo?.firstNotNullOfOrNull {
                     com.app.crutlelauncher.feature.download.utils.ModLoaderUtils.getModLoader(it.name)
