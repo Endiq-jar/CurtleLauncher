@@ -348,12 +348,17 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
                 // Horizon (see HorizonUtils): a distinct runtime entry, not a real JRE - picking
                 // it stores the HorizonUtils.HORIZON_RUNTIME sentinel instead of a
                 // Tools.LAUNCHERPROFILES_RTPREFIX-prefixed runtime name.
-                val horizonRuntimeIndex = runtimeNames.size
-                runtimeNames.add(getString(R.string.horizon_native_runtime))
+                // The engine .so only ships for arm64-v8a, so the entry is only offered on
+                // devices that can actually run it - except when this instance already points
+                // at Horizon, where hiding it would silently reset the user's saved choice.
+                val javaDir = config.getJavaDir()
+                val horizonSelected = javaDir.equals(HorizonUtils.HORIZON_RUNTIME, ignoreCase = true)
+                val horizonRuntimeIndex = if (HorizonUtils.isHorizonSupported() || horizonSelected) {
+                    runtimeNames.size.also { runtimeNames.add(getString(R.string.horizon_native_runtime)) }
+                } else -1
                 runtimeNames.add(getString(R.string.install_auto_select))
                 var jvmIndex = runtimeNames.size - 1
-                val javaDir = config.getJavaDir()
-                if (javaDir.equals(HorizonUtils.HORIZON_RUNTIME, ignoreCase = true)) {
+                if (horizonSelected && horizonRuntimeIndex >= 0) {
                     jvmIndex = horizonRuntimeIndex
                 } else if (javaDir.startsWith(Tools.LAUNCHERPROFILES_RTPREFIX)) {
                     val selectedRuntime = javaDir.substring(Tools.LAUNCHERPROFILES_RTPREFIX.length)
@@ -366,13 +371,18 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
                 runtimeSpinner.selectItemByIndex(jvmIndex)
                 runtimeSpinner.setOnSpinnerItemSelectedListener(
                     OnSpinnerItemSelectedListener { _: Int, _: String?, i1: Int, _: String? ->
-                        when (i1) {
-                            runtimeNames.size - 1 -> config.setJavaDir("")
-                            horizonRuntimeIndex -> config.setJavaDir(HorizonUtils.HORIZON_RUNTIME)
-                            else -> {
+                        // horizonRuntimeIndex is -1 when the entry was not added (devices that
+                        // cannot run the arm64 engine), so the range check keeps that sentinel
+                        // from ever matching a position and re-selecting Horizon there.
+                        when {
+                            i1 == runtimeNames.size - 1 -> config.setJavaDir("")
+                            horizonRuntimeIndex >= 0 && i1 == horizonRuntimeIndex ->
+                                config.setJavaDir(HorizonUtils.HORIZON_RUNTIME)
+                            i1 in runtimes.indices -> {
                                 val runtime = runtimes[i1]
                                 config.setJavaDir(if (runtime.versionString == null) "" else Tools.LAUNCHERPROFILES_RTPREFIX + runtime.name)
                             }
+                            else -> Unit
                         }
                     })
             }
