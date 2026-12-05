@@ -46,9 +46,28 @@ object HorizonUtils {
         return version.getJavaDir().lowercase().contains(HORIZON_RUNTIME)
     }
 
+    /**
+     * True when picking Horizon makes sense on this device at all. The engine `.so` ships for
+     * arm64-v8a only (jniLibs/arm64-v8a/libhorizon_android.so) while the APK is universal, so
+     * on 32-bit ARM / x86 devices a Horizon version can be configured but never started -
+     * callers use this to explain that instead of letting the launch fail obscurely.
+     */
+    @JvmStatic
+    fun isHorizonSupported(): Boolean = HorizonInstaller.isSupportedDevice()
+
     @JvmStatic
     @JvmOverloads
     fun launchHorizon(context: Context, version: Version, configureIntent: ((Intent) -> Unit)? = null) {
+        // Checked before anything native is touched: on a non-arm64 device the library is not
+        // in the APK, and loading it would be an UnsatisfiedLinkError on the launcher's thread.
+        if (!HorizonInstaller.isSupportedDevice()) {
+            val reason = HorizonInstaller.unavailableReason()
+                ?: "The Horizon engine requires a 64-bit ARM device"
+            Logging.e(TAG, "Cannot launch Horizon version: $reason")
+            postToast(context, reason)
+            return
+        }
+
         val homeDir = File(context.filesDir, "horizon").absolutePath
         val cacheDir = context.cacheDir.absolutePath
 
@@ -62,6 +81,15 @@ object HorizonUtils {
 
         Thread {
             try {
+                // Re-checked here too: the engine load happens on this background thread, so a
+                // failure surfaces as a toast instead of an uncaught error on the caller's.
+                val reason = HorizonInstaller.unavailableReason()
+                if (reason != null) {
+                    Logging.e(TAG, "Horizon engine unavailable: $reason")
+                    ProgressLayout.clearProgress(ProgressLayout.INSTALL_HORIZON_ENGINE)
+                    postToast(context, reason)
+                    return@Thread
+                }
                 val homeFile = File(homeDir)
                 if (!homeFile.isDirectory && !homeFile.mkdirs()) {
                     throw IOException("Cannot create $homeFile")

@@ -36,8 +36,15 @@ for logo in logos:
     assert width <= 768 and height <= 192, (path, width, height)
     assert path.stat().st_size < 150_000
     assert f"R.raw.{logo}" in binding, f"Unwired logo {logo}"
+    # The crutle is the one logo whose poster frame was re-exported as a PNG by the
+    # "Curtle Launcher" redesign (cd521cc), so accept either extension there; the other
+    # logos are still static WebP posters. The check's point is that the poster frame
+    # stays wired next to the animation, not which container it happens to use.
     original = "ic_crutle_full" if logo == "ic_crutle_full_animated" else logo
-    assert (root / "res/drawable" / (original + ".webp")).is_file(), "Original art was removed"
+    posters = [root / "res/drawable" / (original + ext) for ext in (".webp", ".png")]
+    assert any(poster.is_file() for poster in posters), (
+        f"Original art was removed: no {original}.webp/.png in res/drawable"
+    )
 
 manager = (root / "java/com/app/crutlelauncher/feature/background/BackgroundManager.kt").read_text()
 for path in (root / "res/drawable-nodpi").glob("image_background_*.webp"):
